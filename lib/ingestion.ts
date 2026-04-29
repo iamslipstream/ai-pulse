@@ -143,8 +143,12 @@ function parseLLMJson(text: string): { isLaunch: true; product: Product } | { is
   throw new Error(`LLM returned unexpected JSON: ${cleaned.slice(0, 200)}`);
 }
 
-// Heuristic fallback for --mock mode (no API key needed). Catches obvious launches
-// based on title keywords; useful for end-to-end testing without spending tokens.
+// Rule-based classifier: zero-cost alternative to the LLM path. Uses keyword
+// signals from the title + summary to decide if an RSS item is a product launch
+// and to fill in plausible category/audience/maturity fields.
+import { inferCategoryFromText } from './structured-sources';
+import type { Category } from './types';
+
 const LAUNCH_KEYWORDS = [
   'introducing',
   'launching',
@@ -152,43 +156,132 @@ const LAUNCH_KEYWORDS = [
   'launched',
   'now available',
   'general availability',
+  'now in beta',
+  'now in preview',
+  'public beta',
+  'public preview',
   'announcing',
   'available today',
   'released',
   'release',
   'unveils',
+  'unveiled',
   'meet ',
-  ' new ',
   ' debut',
+  ' debuts',
+  'rolling out',
+  'rolls out',
 ];
 
 const SKIP_KEYWORDS = [
-  'research',
-  'paper',
-  'hiring',
-  'careers',
-  'partnership',
+  'research paper',
   'we raised',
-  'series ',
-  'funding',
+  'we are hiring',
+  'careers at',
   'op-ed',
-  'opinion',
+  'opinion:',
   'reflections',
-  'lessons',
+  'lessons from',
+  'how we built',
+  'partnership with',
+  'safety blueprint',
+  'system card',
+  'fellowship',
+  'bug bounty',
+  'community safety',
+  'principles',
+  'fundraising',
+  'series a',
+  'series b',
+  'series c',
+  'tco',
+  'foundation update',
+  'department of war',
+  'fedramp',
+  'acquires',
+  'acquisition',
 ];
+
+const STRONG_LAUNCH_PATTERNS: RegExp[] = [
+  /^introducing\s+/i,
+  /^announcing\s+/i,
+  /^meet\s+/i,
+  /^now available\b/i,
+  /\b(v|version)\s*\d+(\.\d+)?\b/i, // v3.5, version 2
+];
+
+const AUDIENCE_FROM_CATEGORY: Record<Category, string[]> = {
+  chatbot: ['Anyone', 'Researchers'],
+  image: ['Designers', 'Content Creators', 'Marketers'],
+  video: ['Filmmakers', 'Content Creators'],
+  audio: ['Content Creators', 'Musicians'],
+  coding: ['Developers'],
+  writing: ['Writers', 'Students'],
+  productivity: ['Small Business', 'Anyone'],
+  design: ['Designers'],
+  research: ['Researchers', 'Students'],
+  agents: ['Developers', 'Small Business'],
+  other: ['Anyone'],
+};
+
+const CATEGORY_LOGOS: Record<Category, string> = {
+  chatbot: '💬',
+  image: '🖼️',
+  video: '🎬',
+  audio: '🎙️',
+  coding: '⌨️',
+  writing: '✍️',
+  productivity: '📋',
+  design: '🎨',
+  research: '🔎',
+  agents: '🤖',
+  other: '✨',
+};
+
+function pickName(title: string): string {
+  // Strip leading verbs, take everything before a colon if short, else trim.
+  let n = title.replace(/^(introducing|announcing|launching|meet|presenting):?\s+/i, '').trim();
+  if (n.length > 60 && n.includes(':')) n = n.split(':')[0].trim();
+  if (n.length > 60 && n.includes('—')) n = n.split('—')[0].trim();
+  if (n.length > 60 && n.includes('-')) n = n.split('-')[0].trim();
+  return n.slice(0, 60);
+}
+
+function inferPricing(text: string): 'free' | 'freemium' | 'paid' {
+  const t = text.toLowerCase();
+  if (/\b(open[- ]source|open[- ]weight|free to use|mit license|apache 2)\b/.test(t)) return 'free';
+  if (/\b(enterprise|paid plan|subscription required|pricing starts at)\b/.test(t)) return 'paid';
+  return 'freemium';
+}
+
+function inferMaturity(text: string): 'beta' | 'stable' | 'established' {
+  const t = text.toLowerCase();
+  if (/\b(beta|preview|early access|alpha)\b/.test(t)) return 'beta';
+  if (/\b(v\d|version \d|stable release|2\.0|3\.0|4\.0|5\.0)\b/.test(t)) return 'established';
+  return 'stable';
+}
 
 export function classifyMock(item: FeedItem):
   | { isLaunch: true; product: Product }
   | { isLaunch: false; reason: string } {
   const title = item.title.toLowerCase();
-  if (SKIP_KEYWORDS.some((k) => title.includes(k))) {
+  const summary = (item.contentSnippet || '').toLowerCase();
+  const combined = `${title} ${summary}`;
+
+  if (SKIP_KEYWORDS.some((k) => combined.includes(k))) {
     return { isLaunch: false, reason: 'skip-keyword' };
   }
-  if (!LAUNCH_KEYWORDS.some((k) => title.includes(k))) {
-    return { isLaunch: false, reason: 'no-launch-keyword' };
+
+  const hasStrongPattern = STRONG_LAUNCH_PATTERNS.some((re) => re.test(item.title));
+  const hasLaunchKeyword = LAUNCH_KEYWORDS.some((k) => combined.includes(k));
+  if (!hasStrongPattern && !hasLaunchKeyword) {
+    return { isLaunch: false, reason: 'no-launch-signal' };
   }
 
-  const slug = item.title
+  const name = pickName(item.title);
+  const text = `${item.title} ${item.contentSnippet || ''}`;
+  const category = inferCategoryFromText(text);
+  const slug = name
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '')
@@ -197,19 +290,19 @@ export function classifyMock(item: FeedItem):
   return {
     isLaunch: true,
     product: {
-      id: slug || `mock-${Date.now()}`,
-      name: item.title.replace(/^(introducing|launching|announcing)\s+/i, '').slice(0, 60),
+      id: slug || `rule-${Date.now()}`,
+      name,
       company: item.defaultCompany || item.feedName,
-      logo: '✨',
-      tagline: item.contentSnippet?.slice(0, 80) || item.title.slice(0, 80),
-      description: item.contentSnippet?.slice(0, 240) || item.title,
-      category: 'other',
-      goodFor: ['Anyone'],
-      pricing: 'freemium',
+      logo: CATEGORY_LOGOS[category],
+      tagline: (item.contentSnippet || item.title).slice(0, 80),
+      description: (item.contentSnippet || item.title).slice(0, 280),
+      category,
+      goodFor: AUDIENCE_FROM_CATEGORY[category],
+      pricing: inferPricing(text),
       status: 'launched',
       releaseDate: item.isoDate ? item.isoDate.slice(0, 10) : new Date().toISOString().slice(0, 10),
-      maturity: 'stable',
-      shouldICare: false,
+      maturity: inferMaturity(text),
+      shouldICare: hasStrongPattern,
       url: item.link,
     },
   };

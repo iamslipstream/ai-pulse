@@ -1,0 +1,815 @@
+[
+  {
+    "id": "chatgpt",
+    "name": "ChatGPT",
+    "company": "OpenAI",
+    "logo": "💬",
+    "tagline": "Ask anything, get an answer in plain English",
+    "description": "Conversational AI that can write, summarize, brainstorm, code, and reason about almost any topic. The most widely used AI chat tool.",
+    "category": "chatbot",
+    "goodFor": [
+      "Students",
+      "Writers",
+      "Researchers",
+      "Small Business"
+    ],
+    "pricing": "freemium",
+    "status": "launched",
+    "releaseDate": "2022-11-30",
+    "maturity": "established",
+    "replaces": "Google searches for explainers and brainstorming",
+    "shouldICare": true,
+    "url": "https://chatgpt.com"
+  },
+  {
+    "id": "claude",
+    "name": "Claude",
+    "company": "Anthropic",
+    "logo": "🟧",
+    "tagline": "Thoughtful AI assistant for writing, analysis, and code",
+    "description": "Conversational AI known for careful reasoning, long documents, and a writing style many find more natural for nuanced work.",
+    "category": "chatbot",
+    "goodFor": [
+      "Writers",
+      "Researchers",
+      "Developers",
+      "Anyone"
+    ],
+    "pricing": "freemium",
+    "status": "launched",
+    "releaseDate": "2023-03-14",
+    "maturity": "established",
+    "replaces": "ChatGPT for long-document and writing-heavy work",
+    "shouldICare": true,
+    "url": "https://claude.ai"
+  },
+  {
+    "id": "gemini",
+    "name": "Gemini",
+    "company": "Google",
+    "logo": "✨",
+    "tagline": "Google's AI assistant, plugged into your Google life",
+    "description": "Chat AI with deep links into Gmail, Docs, and Search. Strong on multimodal — images, audio, and video understanding.",
+    "category": "chatbot",
+    "goodFor": [
+      "Anyone",
+      "Students",
+      "Small Business"
+    ],
+    "pricing": "freemium",
+    "status": "launched",
+    "releaseDate": "2023-12-06",
+    "maturity": "established",
+    "replaces": "Google search for complex questions",
+    "shouldICare": true,
+    "url": "https://gemini.google.com"
+  },
+  {
+    "id": "perplexity",
+    "name": "Perplexity",
+    "company": "Perplexity AI",
+    "logo": "🔎",
+    "tagline": "An answer engine that shows its sources",
+    "description": "Like Google but the answer is written for you, with footnotes linking to where the information came from. Great for research.",
+    "category": "research",
+    "goodFor": [
+      "Researchers",
+      "Students",
+      "Journalists",
+      "Anyone"
+    ],
+    "pricing": "freemium",
+    "status": "launched",
+    "releaseDate": "2022-12-07",
+    "maturity": "stable",
+    "replaces": "Google for research-style questions",
+    "shouldICare": true,
+    "url": "https://perplexity.ai"
+  },
+  {
+    "id": "notebooklm",
+    "name": "NotebookLM",
+    "company": "Google",
+    "logo": "📓",
+    "tagline": "Upload your documents and chat with them",
+    "description": "Upload PDFs, slides, or notes and ask questions about your own material. Can also generate audio summaries that sound like a podcast.",
+    "category": "research",
+    "goodFor": [
+      "Students",
+      "Researchers",
+      "Educators"
+    ],
+    "pricing": "free",
+    "status": "launched",
+    "releaseDate": "2023-07-12",
+    "maturity": "stable",
+    "replaces": "Re-reading long PDFs and study guides",
+    "shouldICare": true,
+    "url": "https://notebooklm.google.com"
+  },
+  {
+    "id": "cursor",
+    "name": "Cursor",
+    "company": "Anysphere",
+    "logo": "⌨️",
+    "tagline": "A code editor that writes code with you",
+    "description": "Like VS Code but with AI built into every step — autocomplete, multi-file edits, and chat with your codebase.",
+    "category": "coding",
+    "goodFor": [
+      "Developers"
+    ],
+    "pricing": "freemium",
+    "status": "launched",
+    "releaseDate": "2023-03-15",
+    "maturity": "stable",
+    "replaces": "VS Code + GitHub Copilot for many developers",
+    "shouldICare": true,
+    "url": "https://cursor.com"
+  },
+  {
+    "id": "copilot",
+    "name": "GitHub Copilot",
+    "company": "GitHub",
+    "logo": "🤖",
+    "tagline": "AI autocomplete for code, inside your editor",
+    "description": "Suggests the next line, function, or test as you type. The original AI coding assistant.",
+    "category": "coding",
+    "goodFor": [
+      "Developers"
+    ],
+    "pricing": "paid",
+    "status": "launched",
+    "releaseDate": "2021-10-29",
+    "maturity": "established",
+    "shouldICare": true,
+    "url": "https://github.com/features/copilot"
+  },
+  {
+    "id": "v0",
+    "name": "v0",
+    "company": "Vercel",
+    "logo": "▲",
+    "tagline": "Describe a UI in words, get working React code",
+    "description": "Type what you want — \"a pricing page with three tiers\" — and v0 builds it. Useful for designers and prototyping.",
+    "category": "design",
+    "goodFor": [
+      "Designers",
+      "Developers",
+      "Small Business"
+    ],
+    "pricing": "freemium",
+    "status": "launched",
+    "releaseDate": "2023-10-23",
+    "maturity": "stable",
+    "replaces": "Hand-coding early UI prototypes",
+    "shouldICare": true,
+    "url": "https://v0.dev"
+  },
+  {
+    "id": "replit-agent",
+    "name": "Replit Agent",
+    "company": "Replit",
+    "logo": "🟢",
+    "tagline": "Describe an app, get a working app online",
+    "description": "Builds and deploys a small web app from a plain-English description, including the database and login. No setup needed.",
+    "category": "agents",
+    "goodFor": [
+      "Small Business",
+      "Educators",
+      "Anyone"
+    ],
+    "pricing": "freemium",
+    "status": "launched",
+    "releaseDate": "2024-09-04",
+    "maturity": "stable",
+    "replaces": "Hiring a freelancer for a simple internal tool",
+    "shouldICare": true,
+    "url": "https://replit.com"
+  },
+  {
+    "id": "midjourney",
+    "name": "Midjourney",
+    "company": "Midjourney",
+    "logo": "🎨",
+    "tagline": "Generate beautiful images from text",
+    "description": "Known for the most aesthetic, cinematic results. Used by artists, designers, and marketers for concept art and illustration.",
+    "category": "image",
+    "goodFor": [
+      "Designers",
+      "Content Creators",
+      "Marketers"
+    ],
+    "pricing": "paid",
+    "status": "launched",
+    "releaseDate": "2022-07-12",
+    "maturity": "established",
+    "replaces": "Stock photography and concept art commissions",
+    "shouldICare": true,
+    "url": "https://midjourney.com"
+  },
+  {
+    "id": "dalle",
+    "name": "DALL-E 3",
+    "company": "OpenAI",
+    "logo": "🖼️",
+    "tagline": "Image generator that follows instructions well",
+    "description": "OpenAI's image model, built into ChatGPT. Strong at following detailed prompts and rendering text correctly inside images.",
+    "category": "image",
+    "goodFor": [
+      "Marketers",
+      "Content Creators",
+      "Anyone"
+    ],
+    "pricing": "freemium",
+    "status": "launched",
+    "releaseDate": "2023-10-19",
+    "maturity": "established",
+    "shouldICare": false,
+    "url": "https://openai.com/dall-e-3"
+  },
+  {
+    "id": "firefly",
+    "name": "Adobe Firefly",
+    "company": "Adobe",
+    "logo": "🔥",
+    "tagline": "AI image tools built into Photoshop and friends",
+    "description": "Generate images, fill in backgrounds, and remove objects — directly inside Photoshop, Illustrator, and Express. Trained on licensed content.",
+    "category": "image",
+    "goodFor": [
+      "Designers",
+      "Marketers"
+    ],
+    "pricing": "freemium",
+    "status": "launched",
+    "releaseDate": "2023-03-21",
+    "maturity": "stable",
+    "replaces": "Manual photo retouching for simple jobs",
+    "shouldICare": false,
+    "url": "https://adobe.com/products/firefly"
+  },
+  {
+    "id": "runway",
+    "name": "Runway",
+    "company": "Runway",
+    "logo": "🎬",
+    "tagline": "Generate and edit video with AI",
+    "description": "Make short video clips from text or images, and edit existing footage — remove backgrounds, change weather, extend scenes.",
+    "category": "video",
+    "goodFor": [
+      "Filmmakers",
+      "Content Creators",
+      "Marketers"
+    ],
+    "pricing": "freemium",
+    "status": "launched",
+    "releaseDate": "2023-02-06",
+    "maturity": "stable",
+    "replaces": "Stock footage for many short-form uses",
+    "shouldICare": true,
+    "url": "https://runwayml.com"
+  },
+  {
+    "id": "sora",
+    "name": "Sora",
+    "company": "OpenAI",
+    "logo": "🎥",
+    "tagline": "Generate realistic video from a text prompt",
+    "description": "Creates short, high-quality video clips from a written description. Strong on realism and complex scenes.",
+    "category": "video",
+    "goodFor": [
+      "Filmmakers",
+      "Content Creators"
+    ],
+    "pricing": "paid",
+    "status": "launched",
+    "releaseDate": "2024-12-09",
+    "maturity": "stable",
+    "shouldICare": true,
+    "url": "https://openai.com/sora"
+  },
+  {
+    "id": "elevenlabs",
+    "name": "ElevenLabs",
+    "company": "ElevenLabs",
+    "logo": "🎙️",
+    "tagline": "Realistic AI voices for any language",
+    "description": "Turn text into natural-sounding speech, or clone your own voice. Used for audiobooks, podcasts, dubbing, and accessibility.",
+    "category": "audio",
+    "goodFor": [
+      "Content Creators",
+      "Educators",
+      "Filmmakers"
+    ],
+    "pricing": "freemium",
+    "status": "launched",
+    "releaseDate": "2023-01-31",
+    "maturity": "established",
+    "replaces": "Hiring voice actors for many short projects",
+    "shouldICare": true,
+    "url": "https://elevenlabs.io"
+  },
+  {
+    "id": "suno",
+    "name": "Suno",
+    "company": "Suno",
+    "logo": "🎵",
+    "tagline": "Make full songs from a description",
+    "description": "Type a style and a few lyrics — get a full song with vocals and instruments in under a minute.",
+    "category": "audio",
+    "goodFor": [
+      "Musicians",
+      "Content Creators",
+      "Anyone"
+    ],
+    "pricing": "freemium",
+    "status": "launched",
+    "releaseDate": "2023-12-20",
+    "maturity": "stable",
+    "shouldICare": true,
+    "url": "https://suno.com"
+  },
+  {
+    "id": "notion-ai",
+    "name": "Notion AI",
+    "company": "Notion",
+    "logo": "📝",
+    "tagline": "AI inside the docs and notes you already use",
+    "description": "Summarize meeting notes, draft emails, and answer questions across your Notion workspace. Useful for teams already on Notion.",
+    "category": "productivity",
+    "goodFor": [
+      "Small Business",
+      "Writers",
+      "Anyone"
+    ],
+    "pricing": "freemium",
+    "status": "launched",
+    "releaseDate": "2023-02-22",
+    "maturity": "stable",
+    "shouldICare": false,
+    "url": "https://notion.so/product/ai"
+  },
+  {
+    "id": "grammarly",
+    "name": "Grammarly",
+    "company": "Grammarly",
+    "logo": "✏️",
+    "tagline": "Catches typos, suggests better wording",
+    "description": "Real-time writing assistant that fixes grammar, suggests clearer phrasing, and adjusts tone for the audience.",
+    "category": "writing",
+    "goodFor": [
+      "Writers",
+      "Students",
+      "Anyone"
+    ],
+    "pricing": "freemium",
+    "status": "launched",
+    "releaseDate": "2009-07-01",
+    "maturity": "established",
+    "shouldICare": false,
+    "url": "https://grammarly.com"
+  },
+  {
+    "id": "figma-ai",
+    "name": "Figma AI",
+    "company": "Figma",
+    "logo": "🟣",
+    "tagline": "AI features built into Figma design files",
+    "description": "Generate first-pass designs, rename layers automatically, and find similar designs across your files.",
+    "category": "design",
+    "goodFor": [
+      "Designers"
+    ],
+    "pricing": "freemium",
+    "status": "launched",
+    "releaseDate": "2024-06-26",
+    "maturity": "stable",
+    "shouldICare": false,
+    "url": "https://figma.com/ai"
+  },
+  {
+    "id": "devin",
+    "name": "Devin",
+    "company": "Cognition",
+    "logo": "👷",
+    "tagline": "An AI that works through coding tasks on its own",
+    "description": "An autonomous coding agent. Give it a task, it plans, writes code, runs it, and iterates — closer to a junior developer than an autocomplete.",
+    "category": "agents",
+    "goodFor": [
+      "Developers",
+      "Small Business"
+    ],
+    "pricing": "paid",
+    "status": "launched",
+    "releaseDate": "2024-03-12",
+    "maturity": "beta",
+    "replaces": "Outsourcing simple coding tasks",
+    "shouldICare": true,
+    "url": "https://devin.ai"
+  },
+  {
+    "id": "manus",
+    "name": "Manus",
+    "company": "Butterfly Effect",
+    "logo": "🦋",
+    "tagline": "General-purpose AI agent for everyday tasks",
+    "description": "Browses the web, fills forms, books things, and writes reports — handles multi-step tasks while you do something else.",
+    "category": "agents",
+    "goodFor": [
+      "Anyone",
+      "Small Business",
+      "Researchers"
+    ],
+    "pricing": "freemium",
+    "status": "launched",
+    "releaseDate": "2025-03-06",
+    "maturity": "beta",
+    "shouldICare": true,
+    "url": "https://manus.im"
+  },
+  {
+    "id": "pika",
+    "name": "Pika",
+    "company": "Pika Labs",
+    "logo": "🌀",
+    "tagline": "Quick, fun video clips from text or images",
+    "description": "Lower-friction video generator focused on short, shareable clips. Easier to start with than other video tools.",
+    "category": "video",
+    "goodFor": [
+      "Content Creators",
+      "Anyone"
+    ],
+    "pricing": "freemium",
+    "status": "launched",
+    "releaseDate": "2023-11-28",
+    "maturity": "stable",
+    "shouldICare": false,
+    "url": "https://pika.art"
+  },
+  {
+    "id": "udio",
+    "name": "Udio",
+    "company": "Udio",
+    "logo": "🔊",
+    "tagline": "Music generation with finer creative control",
+    "description": "Like Suno, but with more control over song structure and the ability to extend or remix sections.",
+    "category": "audio",
+    "goodFor": [
+      "Musicians",
+      "Content Creators"
+    ],
+    "pricing": "freemium",
+    "status": "launched",
+    "releaseDate": "2024-04-10",
+    "maturity": "stable",
+    "shouldICare": false,
+    "url": "https://udio.com"
+  },
+  {
+    "id": "claude-code",
+    "name": "Claude Code",
+    "company": "Anthropic",
+    "logo": "⚡",
+    "tagline": "AI coding assistant in your terminal",
+    "description": "Sits in your terminal and helps you read, write, and refactor code across your whole project. Newer alternative to in-editor assistants.",
+    "category": "coding",
+    "goodFor": [
+      "Developers"
+    ],
+    "pricing": "paid",
+    "status": "launched",
+    "releaseDate": "2025-02-24",
+    "maturity": "stable",
+    "shouldICare": true,
+    "url": "https://anthropic.com/claude-code"
+  },
+  {
+    "id": "example-recent-1",
+    "name": "Comet Browser",
+    "company": "Perplexity",
+    "logo": "☄️",
+    "tagline": "A web browser with an AI agent built in",
+    "description": "Browser that can read, click, and act on pages for you — book a flight, fill a form, compare options across tabs.",
+    "category": "agents",
+    "goodFor": [
+      "Anyone",
+      "Researchers",
+      "Small Business"
+    ],
+    "pricing": "freemium",
+    "status": "launched",
+    "releaseDate": "2026-04-25",
+    "maturity": "beta",
+    "replaces": "Manual tab-juggling for research and bookings",
+    "shouldICare": true,
+    "url": "https://perplexity.ai/comet"
+  },
+  {
+    "id": "example-recent-2",
+    "name": "Suno v5",
+    "company": "Suno",
+    "logo": "🎶",
+    "tagline": "Studio-quality AI music with vocal clarity",
+    "description": "Major upgrade to Suno's music model — clearer vocals, longer songs, better genre control. Released this week.",
+    "category": "audio",
+    "goodFor": [
+      "Musicians",
+      "Content Creators",
+      "Filmmakers"
+    ],
+    "pricing": "freemium",
+    "status": "launched",
+    "releaseDate": "2026-04-26",
+    "maturity": "stable",
+    "shouldICare": false,
+    "url": "https://suno.com"
+  },
+  {
+    "id": "example-recent-3",
+    "name": "Lovable Workspaces",
+    "company": "Lovable",
+    "logo": "💗",
+    "tagline": "Build a small business app by chatting",
+    "description": "Describe the app you need — a CRM, a booking page, a simple shop — and it generates and hosts it. Released today.",
+    "category": "agents",
+    "goodFor": [
+      "Small Business",
+      "Anyone"
+    ],
+    "pricing": "freemium",
+    "status": "launched",
+    "releaseDate": "2026-04-29",
+    "maturity": "beta",
+    "replaces": "Hiring a developer for a basic internal tool",
+    "shouldICare": true,
+    "url": "https://lovable.dev"
+  },
+  {
+    "id": "upcoming-1",
+    "name": "GPT-5 Pro",
+    "company": "OpenAI",
+    "logo": "🌟",
+    "tagline": "OpenAI's next flagship reasoning model",
+    "description": "Announced as a major step up in reasoning, math, and agentic task completion. Public release expected mid-2026.",
+    "category": "chatbot",
+    "goodFor": [
+      "Anyone",
+      "Researchers",
+      "Developers"
+    ],
+    "pricing": "paid",
+    "status": "coming_soon",
+    "expectedDate": "2026-07-01",
+    "maturity": "beta",
+    "shouldICare": true,
+    "url": "https://openai.com"
+  },
+  {
+    "id": "upcoming-2",
+    "name": "Apple Intelligence Pro",
+    "company": "Apple",
+    "logo": "🍎",
+    "tagline": "On-device AI for iPhone and Mac, with privacy-first design",
+    "description": "Expanded version of Apple Intelligence with bigger on-device models and more app integrations. Expected at WWDC.",
+    "category": "productivity",
+    "goodFor": [
+      "Anyone"
+    ],
+    "pricing": "free",
+    "status": "coming_soon",
+    "expectedDate": "2026-06-09",
+    "maturity": "beta",
+    "shouldICare": true,
+    "url": "https://apple.com"
+  },
+  {
+    "id": "upcoming-3",
+    "name": "Sora 2",
+    "company": "OpenAI",
+    "logo": "🎞️",
+    "tagline": "Next-generation AI video with longer clips",
+    "description": "Successor to Sora, expected to support longer continuous video, sound, and editing controls. Date not confirmed.",
+    "category": "video",
+    "goodFor": [
+      "Filmmakers",
+      "Content Creators"
+    ],
+    "pricing": "paid",
+    "status": "coming_soon",
+    "expectedDate": "2026-08-01",
+    "maturity": "beta",
+    "shouldICare": true,
+    "url": "https://openai.com/sora"
+  },
+  {
+    "id": "upcoming-4",
+    "name": "Gemini 3 Ultra",
+    "company": "Google",
+    "logo": "💎",
+    "tagline": "Google's most capable model, with deeper Workspace integration",
+    "description": "Next major Gemini update — expected to bring stronger agentic capabilities across Gmail, Docs, and Drive.",
+    "category": "chatbot",
+    "goodFor": [
+      "Anyone",
+      "Small Business"
+    ],
+    "pricing": "freemium",
+    "status": "coming_soon",
+    "expectedDate": "2026-05-15",
+    "maturity": "beta",
+    "shouldICare": true,
+    "url": "https://gemini.google.com"
+  },
+  {
+    "id": "upcoming-5",
+    "name": "Adobe Project Neo",
+    "company": "Adobe",
+    "logo": "🎯",
+    "tagline": "AI-native 3D design, no 3D skills required",
+    "description": "Sneak-peeked at Adobe MAX — describe a 3D scene and edit it visually. Beta access rolling out later this year.",
+    "category": "design",
+    "goodFor": [
+      "Designers",
+      "Content Creators"
+    ],
+    "pricing": "freemium",
+    "status": "coming_soon",
+    "expectedDate": "2026-10-01",
+    "maturity": "beta",
+    "shouldICare": false,
+    "url": "https://adobe.com"
+  },
+  {
+    "id": "chatgpt-atlas",
+    "name": "ChatGPT Atlas",
+    "company": "OpenAI",
+    "logo": "🌐",
+    "tagline": "OpenAI's web browser with ChatGPT built in",
+    "description": "A Chromium-based browser with ChatGPT and agent mode integrated. Can read pages, summarize tabs, and complete multi-step tasks for you. Originally Mac-only at launch, expanding to Windows, iOS, and Android.",
+    "category": "agents",
+    "goodFor": [
+      "Anyone",
+      "Researchers",
+      "Small Business"
+    ],
+    "pricing": "freemium",
+    "status": "launched",
+    "releaseDate": "2025-10-21",
+    "maturity": "stable",
+    "replaces": "Chrome + a separate ChatGPT tab; manual research across many tabs",
+    "shouldICare": true,
+    "url": "https://chatgpt.com/atlas"
+  },
+  {
+    "id": "llama-4",
+    "name": "Llama 4",
+    "company": "Meta",
+    "logo": "🦙",
+    "tagline": "Meta's open-source AI model — free to use and modify",
+    "description": "Open-weight foundation model that powers many other AI tools. Free for most commercial use; runs locally if you have the hardware.",
+    "category": "chatbot",
+    "goodFor": [
+      "Developers",
+      "Researchers"
+    ],
+    "pricing": "free",
+    "status": "launched",
+    "releaseDate": "2025-04-05",
+    "maturity": "established",
+    "shouldICare": true,
+    "url": "https://llama.meta.com"
+  },
+  {
+    "id": "meta-ai",
+    "name": "Meta AI",
+    "company": "Meta",
+    "logo": "🟦",
+    "tagline": "AI assistant inside WhatsApp, Instagram, and Facebook",
+    "description": "Chat with Meta's AI directly inside the apps you already use. Generates images, answers questions, helps draft messages.",
+    "category": "chatbot",
+    "goodFor": [
+      "Anyone"
+    ],
+    "pricing": "free",
+    "status": "launched",
+    "releaseDate": "2024-04-18",
+    "maturity": "stable",
+    "shouldICare": false,
+    "url": "https://meta.ai"
+  },
+  {
+    "id": "microsoft-copilot",
+    "name": "Microsoft Copilot",
+    "company": "Microsoft",
+    "logo": "🟦",
+    "tagline": "Microsoft's free AI chat, built on the same tech as ChatGPT",
+    "description": "Free conversational AI from Microsoft, available on the web, in Edge, and inside Windows. Image generation included.",
+    "category": "chatbot",
+    "goodFor": [
+      "Anyone",
+      "Students",
+      "Small Business"
+    ],
+    "pricing": "freemium",
+    "status": "launched",
+    "releaseDate": "2023-09-21",
+    "maturity": "established",
+    "shouldICare": false,
+    "url": "https://copilot.microsoft.com"
+  },
+  {
+    "id": "copilot-365",
+    "name": "Copilot for Microsoft 365",
+    "company": "Microsoft",
+    "logo": "📊",
+    "tagline": "AI built into Word, Excel, PowerPoint, Outlook, and Teams",
+    "description": "Drafts emails, summarizes meetings, builds slides, and analyzes spreadsheets — directly inside the Office apps your team already uses.",
+    "category": "productivity",
+    "goodFor": [
+      "Small Business",
+      "Anyone"
+    ],
+    "pricing": "paid",
+    "status": "launched",
+    "releaseDate": "2023-11-01",
+    "maturity": "established",
+    "replaces": "Manual drafting and meeting notes inside Office",
+    "shouldICare": true,
+    "url": "https://microsoft.com/microsoft-365/copilot"
+  },
+  {
+    "id": "grok",
+    "name": "Grok",
+    "company": "xAI",
+    "logo": "✖️",
+    "tagline": "Elon Musk's AI, built into X (Twitter)",
+    "description": "Conversational AI with real-time access to X posts. Distinctive personality and fewer content restrictions than rivals.",
+    "category": "chatbot",
+    "goodFor": [
+      "Anyone",
+      "Researchers"
+    ],
+    "pricing": "freemium",
+    "status": "launched",
+    "releaseDate": "2023-11-04",
+    "maturity": "stable",
+    "shouldICare": true,
+    "url": "https://grok.x.ai"
+  },
+  {
+    "id": "amazon-q",
+    "name": "Amazon Q",
+    "company": "Amazon",
+    "logo": "📦",
+    "tagline": "AI assistant for AWS users and developers",
+    "description": "Helps AWS users build, debug, and operate cloud apps. Connects to your code, AWS docs, and internal data.",
+    "category": "coding",
+    "goodFor": [
+      "Developers",
+      "Small Business"
+    ],
+    "pricing": "paid",
+    "status": "launched",
+    "releaseDate": "2023-11-28",
+    "maturity": "stable",
+    "shouldICare": false,
+    "url": "https://aws.amazon.com/q"
+  },
+  {
+    "id": "le-chat",
+    "name": "Le Chat",
+    "company": "Mistral",
+    "logo": "🇪🇺",
+    "tagline": "European-built AI chat with strong multilingual skills",
+    "description": "Free chat from French AI lab Mistral. Fast, multilingual, and built within European data-protection norms.",
+    "category": "chatbot",
+    "goodFor": [
+      "Anyone",
+      "Writers",
+      "Researchers"
+    ],
+    "pricing": "freemium",
+    "status": "launched",
+    "releaseDate": "2024-02-26",
+    "maturity": "stable",
+    "shouldICare": true,
+    "url": "https://chat.mistral.ai"
+  },
+  {
+    "id": "apple-intelligence",
+    "name": "Apple Intelligence",
+    "company": "Apple",
+    "logo": "🍎",
+    "tagline": "AI built into iPhone, iPad, and Mac — runs on your device",
+    "description": "Writing tools, smarter Siri, image clean-up, and notification summaries — most of it runs on the device, not the cloud.",
+    "category": "productivity",
+    "goodFor": [
+      "Anyone"
+    ],
+    "pricing": "free",
+    "status": "launched",
+    "releaseDate": "2024-10-28",
+    "maturity": "stable",
+    "shouldICare": true,
+    "url": "https://apple.com/apple-intelligence"
+  }
+]
